@@ -14,11 +14,9 @@ declare(strict_types=1);
 
 namespace dktapps\pmforms;
 
-use pocketmine\form\FormValidationException;
 use pocketmine\player\Player;
 use pocketmine\utils\Utils;
 use function array_values;
-use function gettype;
 use function is_int;
 
 /**
@@ -76,11 +74,11 @@ class MenuForm extends BaseForm{
 			}
 		}elseif(is_int($data)){
 			if(!isset($this->options[$data])){
-				throw new FormValidationException("Option $data does not exist");
+				return;
 			}
 			($this->onSubmit)($player, $data);
 		}else{
-			throw new FormValidationException("Expected int or null, got " . gettype($data));
+			return;
 		}
 	}
 

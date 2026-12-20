@@ -23,7 +23,6 @@ use pocketmine\utils\Utils;
 use function array_fill;
 use function array_values;
 use function count;
-use function gettype;
 use function is_array;
 
 /**
@@ -96,9 +95,14 @@ class CustomForm extends BaseForm{
 				($this->onClose)($player);
 			}
 		}elseif(is_array($data)){
-			($this->onSubmit)($player, $this->buildResponseFromData($data));
+			try{
+				$response = $this->buildResponseFromData($data);
+			}catch(FormValidationException){
+				return;
+			}
+			($this->onSubmit)($player, $response);
 		}else{
-			throw new FormValidationException("Expected array or null, got " . gettype($data));
+			return;
 		}
 	}
 

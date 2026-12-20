@@ -14,10 +14,8 @@ declare(strict_types=1);
 
 namespace dktapps\pmforms;
 
-use pocketmine\form\FormValidationException;
 use pocketmine\player\Player;
 use pocketmine\utils\Utils;
-use function gettype;
 use function is_bool;
 
 /**
@@ -85,7 +83,7 @@ class ModalForm extends BaseForm{
 		}elseif(is_bool($data)){
 			($this->onSubmit)($player, $data);
 		}else{
-			throw new FormValidationException("Expected bool, got " . gettype($data));
+			return;
 		}
 	}
 
